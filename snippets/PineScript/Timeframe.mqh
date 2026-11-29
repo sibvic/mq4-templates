@@ -131,6 +131,7 @@ public:
    }
    
    // Pine timeframe string. MQL4 enum values are the period length in minutes.
+   // Whole hours use the "H" suffix so GetTimeframe("4H") round-trips as "4H".
    static string ToString(ENUM_TIMEFRAMES resolution)
    {
       if (resolution == PERIOD_D1) { return "D"; }
@@ -140,6 +141,10 @@ public:
       if (minutes <= 0)
       {
          return "";
+      }
+      if (minutes % 60 == 0)
+      {
+         return IntegerToString(minutes / 60) + "H";
       }
       return IntegerToString(minutes);
    }

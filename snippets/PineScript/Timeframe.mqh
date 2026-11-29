@@ -1,5 +1,5 @@
 // PineScript timeframe.* functions
-// v1.2
+// v1.3
 
 class Timeframe
 {
@@ -130,6 +130,20 @@ public:
       return false;
    }
    
+   // Pine timeframe string. MQL4 enum values are the period length in minutes.
+   static string ToString(ENUM_TIMEFRAMES resolution)
+   {
+      if (resolution == PERIOD_D1) { return "D"; }
+      if (resolution == PERIOD_W1) { return "W"; }
+      if (resolution == PERIOD_MN1) { return "M"; }
+      int minutes = (int)resolution;
+      if (minutes <= 0)
+      {
+         return "";
+      }
+      return IntegerToString(minutes);
+   }
+
    static ENUM_TIMEFRAMES GetTimeframe(string resolution)
    {
       if (resolution == "D" || resolution == "1D") { return PERIOD_D1; }

@@ -1,4 +1,4 @@
-// Array v1.10
+// Array v1.11
 #include <PineScript/Array/IArray.mqh>
 #include <PineScript/Array/LineArray.mqh>
 #include <PineScript/Array/LabelArray.mqh>
@@ -245,6 +245,25 @@ public:
    
    template <typename ARRAY_TYPE, typename DUMMY_TYPE>
    static ARRAY_TYPE Copy(ARRAY_TYPE array, ARRAY_TYPE emptyValue) { if (array == NULL) { return emptyValue; } return array.Copy(); }
+
+   template <typename RETURN_TYPE, typename ARRAY_TYPE1, typename ARRAY_TYPE2>
+   static RETURN_TYPE Concat(ARRAY_TYPE1 id1, ARRAY_TYPE2 id2, RETURN_TYPE emptyValue)
+   {
+      if (id1 == NULL)
+      {
+         return emptyValue;
+      }
+      if (id2 == NULL)
+      {
+         return id1;
+      }
+      int count = id2.Size();
+      for (int i = 0; i < count; ++i)
+      {
+         id1.Push(id2.Get(i));
+      }
+      return id1;
+   }
 
    template <typename ARRAY_TYPE, typename DUMMY_TYPE1, typename DUMMY_TYPE2, typename DUMMY_TYPE3>
    static ARRAY_TYPE Slice(ARRAY_TYPE array, int from, int to, ARRAY_TYPE emptyValue) { if (array == NULL) { return emptyValue; } return array.Slice(from, to); }

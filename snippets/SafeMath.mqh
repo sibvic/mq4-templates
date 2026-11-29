@@ -300,3 +300,17 @@ double SafeTodouble(T value)
    if (!ParameterDefined(value)) { return EMPTY_VALUE; }
    return (double)value;
 }
+double SafeRoundToMintick(double value)
+{
+   if (!ParameterDefined(value)) { return EMPTY_VALUE; }
+   double tick = MarketInfo(Symbol(), MODE_TICKSIZE);
+   if (tick <= 0)
+   {
+      tick = MarketInfo(Symbol(), MODE_POINT);
+   }
+   if (tick <= 0)
+   {
+      return value;
+   }
+   return MathRound(value / tick) * tick;
+}

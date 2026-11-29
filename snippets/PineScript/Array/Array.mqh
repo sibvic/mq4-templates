@@ -246,8 +246,8 @@ public:
    template <typename ARRAY_TYPE, typename DUMMY_TYPE>
    static ARRAY_TYPE Copy(ARRAY_TYPE array, ARRAY_TYPE emptyValue) { if (array == NULL) { return emptyValue; } return array.Copy(); }
 
-   template <typename RETURN_TYPE, typename ARRAY_TYPE1, typename ARRAY_TYPE2>
-   static RETURN_TYPE Concat(ARRAY_TYPE1 id1, ARRAY_TYPE2 id2, RETURN_TYPE emptyValue)
+   template <typename ARRAY_TYPE, typename DUMMY_TYPE1, typename DUMMY_TYPE2>
+   static ARRAY_TYPE Concat(ARRAY_TYPE id1, ARRAY_TYPE id2, ARRAY_TYPE emptyValue)
    {
       if (id1 == NULL)
       {

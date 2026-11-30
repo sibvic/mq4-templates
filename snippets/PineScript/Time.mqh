@@ -13,7 +13,7 @@ public:
       return time * 1000;
    }
    // UNIX time of the calendar day that contains time, in the same seconds unit as the chart time array.
-   static int TradingDay(datetime time)
+   static datetime TradingDay(datetime time)
    {
       return StrToTime(TimeToStr(time, TIME_DATE));
    }

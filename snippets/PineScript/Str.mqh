@@ -1,5 +1,5 @@
 // str.* functions from Pine Script
-// v1.2
+// v1.3
 
 #include <PineScript/Array/StringArray.mqh>
 
@@ -119,6 +119,10 @@ public:
    static bool Contains(string source, string str)
    {
       return StringFind(source, str) >= 0;
+   }
+   static double ToNumber(string str)
+   {
+      return StringToDouble(str);
    }
    static int Length(string str)
    {

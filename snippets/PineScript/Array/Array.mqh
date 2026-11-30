@@ -1,4 +1,4 @@
-// Array v1.12
+// Array v1.13
 #include <PineScript/Array/IArray.mqh>
 #include <PineScript/Array/LineArray.mqh>
 #include <PineScript/Array/LabelArray.mqh>
@@ -195,8 +195,12 @@ public:
    template <typename RETURN_TYPE, typename ARRAY_TYPE, typename DUMMY_TYPE>
    static RETURN_TYPE Remove(ARRAY_TYPE array, int index, RETURN_TYPE emptyValue) { if (array == NULL) { return emptyValue; } return array.Remove(index); }
    
-   template <typename DUMMY_TYPE, typename ARRAY_TYPE, typename VALUE_TYPE>
-   static int Includes(ARRAY_TYPE* array, VALUE_TYPE value) { if (array == NULL) { return -1; } return array.Includes(value); }
+   template <typename RETURN_TYPE, typename ARRAY_TYPE, typename VALUE_TYPE>
+   static RETURN_TYPE Includes(ARRAY_TYPE array, VALUE_TYPE value, RETURN_TYPE emptyValue)
+   {
+      if (array == NULL) { return emptyValue; }
+      return array.Includes(value);
+   }
 
    template <typename RETURN_TYPE, typename ARRAY_TYPE, typename DUMMY_TYPE>
    static ARRAY_TYPE PercentRank(ISimpleTypeArray<ARRAY_TYPE>* array) { if (array == NULL) { return -1; } return array.PercentRank(index); }

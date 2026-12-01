@@ -1,5 +1,5 @@
 // PineScript timeframe.* functions
-// v1.3
+// v1.4
 
 class Timeframe
 {
@@ -21,6 +21,16 @@ public:
    static bool IsDaily()
    {
       return _Period == PERIOD_D1;
+   }
+
+   static bool IsWeekly()
+   {
+      return _Period == PERIOD_W1;
+   }
+
+   static bool IsMonthly()
+   {
+      return _Period == PERIOD_MN1;
    }
    
    static int InSeconds(string resolution)
@@ -166,9 +176,11 @@ public:
       return MinutesToTimeframe((int)StringToInteger(resolution));
    }
 
+   // Pine timeframe.isintraday is false on D/W/M. ~ is bitwise NOT, so
+   // ~true and ~false are both nonzero and this used to stay true on D1.
    static bool IsIntraday()
    {
-      return ~IsDWM();
+      return !IsDWM();
    }
 
    static int Interval()
